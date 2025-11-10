@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imposztor Játék</title>
+<style>
+  body { font-family: Arial; text-align: center; background: #fafafa; padding: 30px; }
+  button { margin: 10px; padding: 10px 20px; font-size: 16px; }
+  #word { font-size: 24px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>Imposztor Játék</h1>
+<p>8 játékos. 7 ugyanazt a szót kapja, 1 az imposztor szót.</p>
+
+<button onclick="startGame()">Új játék indítása</button>
+<div id="word"></div>
+
+<script>
+const words = [
+  ["alma", "körte"],
+  ["kutya", "macska"],
+  ["hajó", "repülő"],
+  ["asztal", "szék"],
+  ["foci", "kosárlabda"],
+  ["mozi", "színház"],
+  ["tél", "nyár"],
+  ["hegy", "völgy"]
+];
+
+function startGame() {
+  const pair = words[Math.floor(Math.random() * words.length)];
+  const impostorIndex = Math.floor(Math.random() * 8) + 1;
+
+  let output = "<h3>Játékos kiosztás:</h3><ul>";
+  for (let i = 1; i <= 8; i++) {
+    const word = (i === impostorIndex) ? pair[1] : pair[0];
+    output += `<li>Játékos ${i}: <b>${word}</b></li>`;
+  }
+  output += "</ul>";
+  document.getElementById("word").innerHTML = output;
+}
+</script>
+</body>
+</html>
